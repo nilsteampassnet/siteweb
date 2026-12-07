@@ -55,6 +55,45 @@ highlights:
       limit and an optional recipient passphrase.
 
 versions:
+  - version: 3.2.4.7
+    date: 2026-12-07
+    summary: Security fixes, repairs for instances upgraded from 3.1, resumable web upgrades and item attachments in the API.
+    changes:
+      - group: Security
+        items:
+          - "Upgrade migration scripts require the signed-in upgrade session (GHSA-hwm8-qrw4-3q9w)"
+          - "Quick search and folder listing no longer send restricted items' metadata (GHSA-9r39-r99w-3494)"
+          - "Key migration progress limited to the caller's own task (GHSA-4gx4-crgv-x5q8)"
+          - "Items-to-treat count limited to the caller (GHSA-g5pv-mpf4-9855)"
+      - group: Fixed
+        items:
+          - Users locked out after an upgrade from 3.1 sign in again
+          - A directory password change no longer disables the account
+          - Old 3.1 values and attachments read with the right key
+          - Command-line upgrade revert works again
+          - Every upgrade gate honours the recorded schema level
+          - Folder tree refreshed after every rights change
+          - Users imported from Microsoft Entra sign in without a temporary code
+          - Item one-time password settings saved correctly
+          - Attachment file names keep their accents
+          - Command-line upgrade rollback restores the database itself
+          - Attachment image preview, real-time notification labels, login refresh button, Italian two-factor email
+      - group: New
+        items:
+          - Item attachments and item restrictions in the REST API
+          - Secure Send statistics tab, email outcomes and governance report
+          - KeePass import keeps TOTP secrets
+          - Docker image for arm64
+      - group: Improved
+        items:
+          - Interrupted web upgrades resume from the last checkpoint
+          - Search and group filters in the OAuth2 user synchronization
+          - Attachments can be removed from the item editor
+      - group: Upgrade notes
+        items:
+          - Schema change, every installation goes through the upgrade once
+          - Remove public/install or deny HTTP access to it when no upgrade is running
+          - OAuth2 synchronization hides disabled and guest accounts by default
   - version: 3.2.4.6
     date: 2026-11-25
     summary: Security and feature release scoping the recycle bin of managers to what they can see, with file attachments in Secure Send, the offline vault policy of the browser extension and a rewritten per-user audit log.
