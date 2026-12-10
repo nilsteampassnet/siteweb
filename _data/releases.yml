@@ -55,6 +55,31 @@ highlights:
       limit and an optional recipient passphrase.
 
 versions:
+  - version: 3.2.4.8
+    date: 2026-12-10
+    summary: Browser extension deployment on a fleet of managed computers, default API access for new users, and fixes for MySQL 8.4 and large item lists.
+    changes:
+      - group: New
+        items:
+          - Deployment files for managed computers generated from the Browser Extension tab (Chrome, Edge, Firefox)
+          - API access granted by default to new users, as an opt-in setting
+          - API rights changed for all users at once
+      - group: Fixed
+        items:
+          - Command-line upgrade works again on MySQL 8.4
+          - Clicks on items no longer lost while a large folder loads
+          - Lists no longer empty behind a proxy that limits the URL length
+          - Tools page no longer hangs on large installations
+          - CSV import accepts a file with a BOM and a quoted header
+          - Folder managers can rename shared subfolders
+          - Extension setup no longer offered to users without API access
+      - group: Improved
+        items:
+          - Translations refreshed, Portuguese now almost fully translated
+      - group: Upgrade notes
+        items:
+          - No schema change, installations on 3.2.4.7 are not sent back through the upgrade
+          - Items are now dragged from their move handle only
   - version: 3.2.4.7
     date: 2026-12-07
     summary: Security fixes, repairs for instances upgraded from 3.1, resumable web upgrades and item attachments in the API.
