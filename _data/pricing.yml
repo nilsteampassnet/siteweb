@@ -54,6 +54,12 @@ plans:
       url: /support.html
     featured: false
 
+# How the extension packs can be paid. Shown under the packs table on
+# /extension.html. Pack prices above are the bank-transfer prices.
+payment: >-
+  Pay by bank transfer at no extra cost. Paying by credit card (processed by
+  Stripe) adds a 2% card fee to the pack price.
+
 # Extension capacity packs — annual, excluding taxes.
 packs:
   - name: Starter Pack
