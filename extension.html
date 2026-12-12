@@ -219,8 +219,8 @@ faq:
       <span class="tp-section-header__eyebrow">Latest release</span>
       <h2>What's new in version {{ release.version }}</h2>
       <p>
-        Passkeys signed by your own server, an options page rebuilt around a
-        setup wizard, and one consistent look across every extension screen.
+        An offline vault for when your server is out of reach, and deployment
+        to a whole fleet by GPO or browser policy.
       </p>
     </header>
 
@@ -242,6 +242,8 @@ faq:
       {%- endfor %}
     </div>
 
+    {%- if release.fixes.size > 0 %}
+
     <hr>
 
     <span class="tp-section-header__eyebrow">Fixes</span>
@@ -258,6 +260,7 @@ faq:
       </article>
       {%- endfor %}
     </div>
+    {%- endif %}
 
   </div>
 </section>
