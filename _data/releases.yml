@@ -55,6 +55,44 @@ highlights:
       limit and an optional recipient passphrase.
 
 versions:
+  - version: 3.2.5.0
+    date: 2026-12-13
+    summary: Configurable rights for users holding several roles, role synchronization at SSO sign-in, seven security advisories and up-to-date libraries.
+    changes:
+      - group: Security
+        items:
+          - Attachment upload can no longer give administrator rights (GHSA-qqcv-qjgf-j483)
+          - LAPR applies the restrictions set on an item (GHSA-5qwm-6wv4-742v)
+          - SQL injection fixed in the Items page (GHSA-6cjc-vq4r-59x9)
+          - Folder names no longer readable without a right on the folder (GHSA-4hpx-r6m9-fpq3)
+          - Data classification applies item restrictions and folder rights (GHSA-xwqw-84jc-7mvr)
+          - Knowledge base hides the names of restricted items (GHSA-28mw-m2v3-q64v)
+          - Real-time events apply item restrictions and folder rights (GHSA-pwcw-pj5m-g5wj)
+          - PHPMailer, Carbon, Symfony and WebAuthn libraries updated
+      - group: New
+        items:
+          - Most restrictive or most permissive right for users holding several roles
+          - Root-level folder creation granted through a role
+          - Roles synchronized with the identity provider groups at each SSO sign-in, as an opt-in setting
+      - group: Improved
+        items:
+          - Symfony 7.4 LTS, illuminate 12 and Carbon 3
+          - Real-time service no longer depends on Ratchet
+          - Upcoming PHP 8.3 requirement announced to administrators
+      - group: Fixed
+        items:
+          - Links of translated notification emails work again
+          - Editing locks survive a real-time connection loss
+          - Pages reconnect and refresh after a connection loss
+          - Recycle bin selection and empty lists
+          - API returns the custom fields limited to a role received from LDAP
+          - Notification counter no longer covers the bell on administration pages
+      - group: Upgrade notes
+        items:
+          - Database schema change, all installations go through the upgrade once
+          - Restart the WebSocket service after upgrading, then reload open pages
+          - PHP 8.2 still supported, PHP 8.3 required from February 2027
+
   - version: 3.2.4.8
     date: 2026-12-10
     summary: Browser extension deployment on a fleet of managed computers, default API access for new users, and fixes for MySQL 8.4 and large item lists.
