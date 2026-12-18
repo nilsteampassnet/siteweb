@@ -55,6 +55,43 @@ highlights:
       limit and an optional recipient passphrase.
 
 versions:
+  - version: 3.2.5.1
+    date: 2026-12-18
+    summary: Three security advisories, safer handling of personal items during upgrades, an optional payment card vault and a reworked administration dashboard.
+    changes:
+      - group: Security
+        items:
+          - Administrators can no longer open shared items through the API (GHSA-q8c5-7v66-2cwp)
+          - Unfinished imports no longer leave clear-text passwords in the database (GHSA-xxvx-c753-328h)
+          - Copy notifications no longer mention the source item (GHSA-4pg8-h3wr-vqp3)
+          - Folder rights checked at each API request
+          - Browser extension sessions end as soon as their token is revoked
+          - Symfony and Guzzle libraries updated
+      - group: New
+        items:
+          - Personal vault for payment cards, encrypted in the browser, as an opt-in setting
+          - Optional New badge on recent items and knowledge base articles
+          - Reworked administration dashboard, with the maintenance mode always visible
+          - API route to browse and search items without opening them
+      - group: Improved
+        items:
+          - Same layout and clearer texts for every email
+          - Copying again cancels the clipboard cleanup planned for the previous copy
+          - API clients can follow their folders in real time
+      - group: Fixed
+        items:
+          - Encryption keys of personal items kept during upgrades
+          - Email column kept when importing a CSV file
+          - Item actions no longer hidden by long labels
+          - Creation date of duplicated items
+          - Security posture score readable in dark mode
+      - group: Upgrade notes
+        items:
+          - The upgrade wizard runs on every installation, 3.2.5.0 included
+          - Finish pending imports first, the upgrade empties the import staging table
+          - Restart the WebSocket service after the upgrade
+          - API integrations that read items need a non-administrator account
+
   - version: 3.2.5.0
     date: 2026-12-13
     summary: Configurable rights for users holding several roles, role synchronization at SSO sign-in, seven security advisories and up-to-date libraries.
