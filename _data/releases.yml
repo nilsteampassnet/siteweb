@@ -55,6 +55,46 @@ highlights:
       limit and an optional recipient passphrase.
 
 versions:
+  - version: 3.2.5.2
+    date: 2026-12-24
+    summary: Seven security advisories, a new interface in beta, more REST API routes, sign-in with Google and a PIN that can be required in the browser extension.
+    changes:
+      - group: Security
+        items:
+          - Administrators can no longer run system commands through a maintenance task (GHSA-3j5x-crmx-2xrq)
+          - Stored XSS closed in the users list (GHSA-jgjc-6wf6-9g9x)
+          - Managers can no longer take over an account outside their scope (GHSA-7q4p-48h8-c6wc)
+          - Read-only accounts can no longer change shared items through the API (GHSA-q2fx-pxj8-7f89)
+          - Read-only accounts can no longer change shared folders in the web interface (GHSA-m8rh-x95w-9jhv)
+          - The right to create root folders no longer opens other folders in the API (GHSA-rrpm-v24w-5p4x)
+          - Unfinished PDF exports no longer leave readable passwords in the database (GHSA-7gv3-cfr8-qh3v)
+      - group: New
+        items:
+          - New interface in beta, enabled page by page and off by default
+          - Sign-in with Google and other OpenID Connect providers
+          - API routes to synchronize items, manage favorites, remove an attachment and reserve an item
+          - PIN that an administrator can require in the browser extension
+          - Command-line cleanup of orphaned attachments and profile pictures
+      - group: Improved
+        items:
+          - The open folder follows the changes made through the API
+          - Payment card activity has its own log source
+          - OAuth2 client secret stored encrypted
+          - Upgrade stops when some files are not those of the release
+      - group: Fixed
+        items:
+          - No more browser autofill in the item edit form
+          - Attachments removed from the server after a permanent deletion
+          - Items being edited are left alone by bulk actions
+          - Monthly and hourly maintenance tasks follow their schedule
+          - Large password file imports keep their folders
+      - group: Upgrade notes
+        items:
+          - The upgrade wizard runs on every installation, 3.2.5.1 included
+          - Restart the WebSocket service after the upgrade
+          - API clients must handle the answer 423 while an item is being edited
+          - Requiring a PIN needs version 1.12.0 of the browser extension
+
   - version: 3.2.5.1
     date: 2026-12-18
     summary: Three security advisories, safer handling of personal items during upgrades, an optional payment card vault and a reworked administration dashboard.
