@@ -8,6 +8,22 @@
 line: "3.2"
 
 highlights:
+  - title: New interface, in beta
+    url: https://documentation.teampass.net/#/manage/new-interface
+    icon: layers
+    body: >-
+      The interface is being rebuilt page by page, with a global search, a page
+      overview and colour themes. Each new page is off until an administrator
+      enables it, and the classic one stays available.
+
+  - title: OpenID Connect sign-in
+    url: https://documentation.teampass.net/#/features/authentication?id=setting-up-google-google-workspace
+    icon: user-check
+    body: >-
+      Sign in with Google Workspace or another OpenID Connect provider that
+      sends an e-mail address instead of a user name, limited to the e-mail
+      domains you allow.
+
   - title: Passkeys
     url: /passkeys.html
     icon: key
