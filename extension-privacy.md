@@ -11,7 +11,7 @@ description: >-
   contact us about it.
 ---
 
-*Last updated: 2026-05-31*
+*Last updated: 2026-12-24*
 
 This Privacy Policy describes how the **Teampass Password Manager** browser
 extension (the "Extension") for Microsoft Edge, Google Chrome and Mozilla
@@ -65,6 +65,13 @@ The Extension uses the browser's `chrome.storage.local` and
   These are wiped as soon as the workflow completes or the browser
   session ends.
 
+- When the administrator allows it and the user turns it on, an
+  **encrypted read-only copy of the vault** (offline vault), erased
+  on sign-out.
+- The **draft of an item** being added, and the **host names of the
+  sites stored in the vault** used for the lookalike warning, for the
+  browser session at most.
+
 All of this data stays **on the user's device**. None of it is sent
 to the Publisher or to any third party.
 
@@ -86,22 +93,36 @@ between the user's browser and the user's server.
 ### 3.3. Data exchanged with the licence server
 
 To verify that the user holds a valid licence, the Extension contacts
-the endpoint `https://licence.teampass.net/api/v1.1/`. The following
+the endpoint `https://licence.teampass.net/api/v1.2/`. The following
 data is transmitted:
 
 - The **licence key / token** entered by the user.
 - The **email address** associated with that licence, where
   applicable.
-- The extension **version number** and the **browser family**
-  (Chrome / Edge / Firefox).
+- The **host name** of the Teampass instance.
+- A random **installation identifier**.
+- The extension **version number**, the **browser family**
+  (Chrome / Edge / Firefox), the **extension identifier** and the
+  **installation type** reported by the browser.
+- The **version of the Teampass server**.
+- A **count of actions** performed with the Extension (a number
+  only, with no site or item attached).
 
-This data is used **only** to verify the validity of the licence
-through an RSA-signed response. It is **not used for profiling,
-advertising or analytics**. A 5-day grace period is applied in case
+This data is used to verify the validity of the licence through an
+RSA-signed response, to support the product and to detect licence
+misuse. It is **not used for profiling or advertising**. A 5-day grace period is applied in case
 the licence server is unreachable, so the Extension keeps working
 offline.
 
-### 3.4. Data we do NOT collect
+### 3.4. Optional check against known leaks
+
+Off by default. When the user turns it on and grants the browser
+permission, the Extension sends the **first five characters of a SHA-1
+hash** of each checked password to `https://api.pwnedpasswords.com`
+(Have I Been Pwned). The password, the full hash and the item are never
+sent. As with any web request, that service sees the IP address.
+
+### 3.5. Data we do NOT collect
 
 The Extension does **not** collect or transmit:
 
@@ -113,7 +134,7 @@ The Extension does **not** collect or transmit:
   to contact the user's Teampass server and the licence server).
 - Health, financial or payment information.
 - Personal communications (emails, messages).
-- Any analytics, telemetry or crash reports.
+- Analytics or crash reports beyond the licence data listed in 3.3.
 
 ---
 
@@ -125,6 +146,13 @@ The Extension does **not** collect or transmit:
 | `activeTab` | Read the URL and form fields of the tab the user is currently interacting with, to match and autofill credentials. |
 | `clipboardWrite` | Copy a secret (password, TOTP, username) to the clipboard when the user clicks the copy button. The Extension never reads the clipboard. |
 | `tabs` | Detect successful logins across multi-step flows (2FA, SSO redirects) so the "save credential" prompt can appear on the correct tab. |
+| `scripting` | Load the Extension's own scripts into a tab opened before the Extension was installed or updated. |
+| `contextMenus` | Right-click menu to fill a field or generate a password. |
+| `sidePanel` (Chrome, Edge) | Show the Extension in the browser side panel. |
+| `offscreen` (Chrome, Edge) | Clear the clipboard after a copied secret. |
+| `idle` | Lock the vault when the computer is idle or locked. |
+| `alarms` | Run scheduled tasks such as token and licence checks. |
+| `api.pwnedpasswords.com` (optional) | Check against known leaks, only if the user turns it on. |
 | `<all_urls>` (host permission) | Allow autofill and credential capture on any website the user chooses to log into. |
 
 No permission is used for any purpose other than the one listed above.
@@ -168,7 +196,9 @@ The only network destinations contacted by the Extension are:
 
 1. The **Teampass server URL** configured by the user.
 2. The **licence verification endpoint** at
-   `https://licence.teampass.net/api/v1.1/`.
+   `https://licence.teampass.net/api/v1.2/`.
+3. `https://api.pwnedpasswords.com`, only if the user turns on the
+   check against known leaks.
 
 ---
 

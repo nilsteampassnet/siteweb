@@ -9,30 +9,54 @@
 # _includes/components/icon.html. A group of `new` may carry a `url`, rendered
 # as a "Learn more" link to a page of this site.
 
-version: "1.10.0"
+version: "1.12.0"
 
 new:
-  - title: Offline vault (1.9.0)
-    icon: lock
+  - title: Several servers (1.12.0)
+    icon: server
     items:
-      - An encrypted copy of your items stays on your computer, so search, view, copy, Fill and the in-page field markers keep working when Teampass is out of reach
-      - "Allowed by the administrator (server 3.2.4.6+); TOTP codes work offline only if the administrator allows it"
-      - Requires the vault lock (PIN or biometrics); only encrypted data is written to disk
-      - The copy is read-only, expires, and is erased when the server refuses it, after five wrong PINs or when you sign out
+      - Several Teampass servers in one extension, with a quick switch from the popup
+      - Each server keeps its own offline copy
 
-  - title: Fleet deployment (1.10.0)
-    icon: building
+  - title: More of the item, in the popup (1.12.0)
+    icon: clipboard-check
     items:
-      - "The server address comes from a GPO or browser policy (Chrome, Edge, Firefox): users type nothing"
-      - "Optional setup without a confirmation window at the first Teampass sign-in: HTTPS server only, never over an existing configuration"
-      - A default interface language set by policy, which the user can always change
-      - The policy holds no secret; each user still signs in to Teampass once
-      - Teampass 3.2.4.8+ generates the policy files
+      - Custom fields, passkeys (server 3.2.3+) and attachments (server 3.2.4.7+)
+      - "Favorites, and reservation of an item while you edit it (server 3.2.5.2+)"
+      - Sort a folder and filter it by tag
 
-  - title: Smaller changes
+  - title: Faster filling (1.12.0)
+    icon: zap
+    items:
+      - Right-click menu to fill a field or generate a password
+      - "Search the vault from the address bar: tp, then Space"
+      - Side panel instead of the popup (Chrome, Edge)
+      - Login forms inside frames of the same site are filled
+      - The TOTP code is copied when the page has no field for it
+      - The list of the page's items appears faster
+
+  - title: Security (1.12.0)
+    icon: shield
+    items:
+      - "Warning on a login page that looks like a site stored in the vault (server 3.2.5.2+, or an offline copy)"
+      - "Weak and shared password check of the offline copy, with an optional lookup of known leaks (off by default)"
+      - "A PIN required by the administrator is enforced, and only allowed actions are offered (server 3.2.5.2+)"
+      - Signing out ends the session on the Teampass server
+      - Search results no longer carry passwords to the popup
+
+  - title: Redesigned popup (1.11.0)
     icon: check-circle
     items:
-      - "Offline vault state shown in the popup header and in the options sidebar (1.9.0)"
-      - The options page says how many days an expired licence keeps working (1.9.0)
+      - One visual style, a grouped menu and a single form to add or edit an item
+      - The in-page item list and the menu work from the keyboard, with screen reader labels
+      - A half-typed new item is kept when the popup closes
+      - "Faster search, and clearer messages for empty results, errors and expired sessions"
+      - Item pictures are no longer requested from Google's favicon service
 
-fixes: []
+fixes:
+  - title: Fixes (1.12.0)
+    icon: refresh
+    items:
+      - The offline copy takes over when a reverse proxy answers for a stopped Teampass, and "Work offline" can be chosen by hand
+      - An item changed by someone else in the meantime is no longer overwritten
+      - A new item is not created twice when the server is slow to answer
